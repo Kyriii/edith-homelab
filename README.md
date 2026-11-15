@@ -88,10 +88,11 @@ Almost all of Edith's traffic is **outbound**. The Telegram bot works by polling
 - the agents' code and data (without the Python virtual environment and caches)
 - a server config folder: AdGuard settings, firewall rules, the crontab, Uptime Kuma and Dockhand settings, and the backup script itself
 - the Valheim world
+- a private ops repo: my server to-do list, changelog and notes (also pushed to a private GitHub repo)
 
 The bucket is versioned, encrypted and private, and a lifecycle rule expires old versions after 30 days. An **AWS Budget** and **cost anomaly detection** alert me if anything starts costing money. Current spend is **$0**.
 
-If the laptop dies, the code, the server setup and the game world can all be rebuilt from S3.
+If the laptop dies, the code, the server setup, the game world and my notes can all be rebuilt from S3.
 
 ---
 
