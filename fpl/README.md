@@ -14,10 +14,19 @@ Both plans share one set of predictions, so agreement between them checks the pl
     python3 -m venv .venv && .venv/bin/pip install -e ".[dev]" pyarrow tqdm aiohttp
     .venv/bin/python scripts/model_release.py fetch
     .venv/bin/python -c "from fpl_optimizer.data.downloader import download_season as d; from fpl_optimizer.utils.constants import AVAILABLE_SEASONS as s; [d(x) for x in s[:-1]]"
+    .venv/bin/python -c "from fpl_optimizer.data.collectors.fotmob import FotMobCollector as F; from fpl_optimizer.utils.constants import AVAILABLE_SEASONS as s; F().collect_all(seasons=s[:-1])"
     # solver
     uv sync --frozen
 
-Needs network access to `fantasy.premierleague.com`.
+Needs network access to `fantasy.premierleague.com` and `data.fotmob.com`.
+
+The model was also trained on last season's Understat totals, which these steps do not
+fetch (the site was down for maintenance when this was set up), so the predictor's
+DATA HEALTH block lists `prev_*` features. Bookmaker odds (`props_*`) are missing too.
+On GW6-16 of 2026-27, filling in expected goals, expected assists and minutes from FPL's
+own archive left accuracy unchanged (0.739 per-gameweek rank correlation either way).
+The model rated Haaland low over those weeks (predicted 5.5, scored 6.8 on average),
+so do not sell or bench him on its word alone.
 
 ## Run
 
