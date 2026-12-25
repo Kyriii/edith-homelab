@@ -1,0 +1,13 @@
+{
+  "datasource": "projections",
+  "team_data": "id",
+  "horizon": 3,
+  "no_transfer_last_gws": 0,
+  "decay_base": 0.9,
+  "xmin_lb": 90,
+  "use_wc": [],
+  "use_bb": [],
+  "use_fh": [],
+  "use_tc": [],
+  "verbose": false
+}
